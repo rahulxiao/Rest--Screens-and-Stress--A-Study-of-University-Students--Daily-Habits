@@ -1,0 +1,362 @@
+
+===== 1. Audit of raw data =====
+'data.frame':	30 obs. of  15 variables:
+ $ participant_id: int  1 2 3 4 5 6 7 8 9 10 ...
+ $ gender        : chr  "Male" "Female" "Male" "Prefer not to say" ...
+ $ pss1          : int  2 2 1 2 2 1 2 1 2 1 ...
+ $ pss2          : int  2 1 2 2 3 2 1 2 2 2 ...
+ $ pss3          : int  3 2 2 1 2 2 1 3 2 2 ...
+ $ pss4          : int  3 3 1 2 3 3 3 1 2 2 ...
+ $ pss5          : int  1 3 1 1 2 3 4 3 2 1 ...
+ $ pss6          : int  3 1 1 3 3 2 3 3 2 2 ...
+ $ pss7          : int  4 1 3 4 2 3 2 2 2 2 ...
+ $ pss8          : int  3 1 3 4 1 3 2 2 2 3 ...
+ $ pss9          : int  2 2 1 3 3 1 3 2 2 3 ...
+ $ pss10         : int  2 3 1 4 4 2 1 2 2 2 ...
+ $ sleep_hours   : num  5.5 6.5 4.5 4.5 7.5 5.5 6.5 5.5 7.5 5.5 ...
+ $ screen_time   : int  7 5 3 5 9 5 5 7 3 5 ...
+ $ exercise_hours: num  0.5 0.5 3.5 0.5 2.5 0 0.5 0 0 0 ...
+ participant_id        gender        pss1            pss2          pss3          pss4          pss5          pss6    
+ Min.   : 1.00   Length   :30   Min.   :0.000   Min.   :1.0   Min.   :1.0   Min.   :1.0   Min.   :1.0   Min.   :1.0  
+ 1st Qu.: 8.25   N.unique : 3   1st Qu.:2.000   1st Qu.:2.0   1st Qu.:2.0   1st Qu.:2.0   1st Qu.:2.0   1st Qu.:2.0  
+ Median :15.50   N.blank  : 0   Median :2.000   Median :2.0   Median :2.5   Median :2.0   Median :2.0   Median :2.5  
+ Mean   :15.50   Min.nchar: 4   Mean   :2.133   Mean   :2.4   Mean   :2.5   Mean   :2.3   Mean   :2.2   Mean   :2.6  
+ 3rd Qu.:22.75   Max.nchar:17   3rd Qu.:3.000   3rd Qu.:3.0   3rd Qu.:3.0   3rd Qu.:3.0   3rd Qu.:3.0   3rd Qu.:3.0  
+ Max.   :30.00                  Max.   :4.000   Max.   :4.0   Max.   :4.0   Max.   :4.0   Max.   :4.0   Max.   :4.0  
+      pss7            pss8            pss9           pss10        sleep_hours     screen_time    exercise_hours 
+ Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :4.500   Min.   :3.000   Min.   :0.000  
+ 1st Qu.:2.000   1st Qu.:2.000   1st Qu.:2.000   1st Qu.:2.000   1st Qu.:5.750   1st Qu.:5.000   1st Qu.:0.125  
+ Median :2.000   Median :2.000   Median :3.000   Median :3.000   Median :6.500   Median :5.000   Median :1.500  
+ Mean   :2.333   Mean   :2.133   Mean   :2.567   Mean   :2.633   Mean   :6.667   Mean   :6.067   Mean   :1.633  
+ 3rd Qu.:3.000   3rd Qu.:2.750   3rd Qu.:3.000   3rd Qu.:3.000   3rd Qu.:7.500   3rd Qu.:8.500   3rd Qu.:2.500  
+ Max.   :4.000   Max.   :4.000   Max.   :4.000   Max.   :4.000   Max.   :8.500   Max.   :9.000   Max.   :3.500  
+participant_id         gender           pss1           pss2           pss3           pss4           pss5           pss6 
+             0              0              0              0              0              0              0              0 
+          pss7           pss8           pss9          pss10    sleep_hours    screen_time exercise_hours 
+             0              0              0              0              0              0              0 
+Duplicate IDs: 0 
+Identical answer rows (check by hand): 0 
+Rows: 30 | incomplete: 0 | impossible values: 0 | repeated ID: 0 | kept: 30 
+Excluded participant_id:  
+
+===== 2. Descriptive statistics =====
+         stress sleep_hours screen_time exercise_hours
+n         30.00       30.00       30.00          30.00
+mean      21.87        6.67        6.07           1.63
+median    20.50        6.50        5.00           1.50
+variance  23.98        1.39        4.62           1.98
+sd         4.90        1.18        2.15           1.41
+min       12.00        4.50        3.00           0.00
+Q1        19.00        5.75        5.00           0.12
+Q3        24.75        7.50        8.50           2.50
+max       31.00        8.50        9.00           3.50
+IQR        5.75        1.75        3.50           2.38
+
+           Female              Male Prefer not to say 
+               11                18                 1 
+
+Mean stress by gender
+             gender   stress
+1            Female 24.63636
+2              Male 20.27778
+3 Prefer not to say 20.00000
+
+SD of stress by gender
+             gender   stress
+1            Female 6.054300
+2              Male 3.392129
+3 Prefer not to say       NA
+
+===== 2b. Frequency distributions =====
+
+ Sleep (hours/night) - count by range midpoint
+
+4.5 5.5 6.5 7.5 8.5 
+  3   5  10   8   4 
+
+ Screen time (hours/day) - count by range midpoint
+
+ 3  5  7  9 
+ 5 12  5  8 
+
+ Exercise (hours/week) - count by range midpoint
+
+  0 0.5 1.5 2.5 3.5 
+  8   5   3   7   7 
+
+Stress items: answer counts (raw answers, before reverse-scoring)
+             pss1 pss2 pss3 pss4 pss5 pss6 pss7 pss8 pss9 pss10
+Never           1    0    0    0    0    0    0    0    0     0
+Almost never    6    3    2    5    7    2    2    5    3     2
+Sometimes      13   13   13   12   11   13   18   17   10    11
+Fairly often    8   13   13   12   11   10    8    7   14    13
+Very often      2    1    2    1    1    5    2    1    3     4
+
+Cronbach's alpha of the 10 stress items: 0.816 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+
+===== 4.1 One-sample t-test: mean sleep vs 7 hours =====
+
+	One Sample t-test
+
+data:  project$sleep_hours
+t = -1.5513, df = 29, p-value = 0.1317
+alternative hypothesis: true mean is not equal to 7
+95 percent confidence interval:
+ 6.227211 7.106123
+sample estimates:
+mean of x 
+ 6.666667 
+
+Used in gender tests: 29 of 30 
+
+===== 4.2 Welch t-test: stress by gender =====
+
+	Welch Two Sample t-test
+
+data:  stress by gender
+t = 2.1871, df = 13.904, p-value = 0.04633
+alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+95 percent confidence interval:
+ 0.08155442 8.63561729
+sample estimates:
+mean in group Female   mean in group Male 
+            24.63636             20.27778 
+
+
+===== 4.3 Chi-square: gender and short sleep =====
+        
+         7 h or more Under 7 h
+  Female           6         5
+  Male             6        12
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  tab
+X-squared = 0.54296, df = 1, p-value = 0.4612
+
+Expected counts
+        
+         7 h or more Under 7 h
+  Female        4.55      6.45
+  Male          7.45     10.55
+Standardized residuals
+        
+         7 h or more Under 7 h
+  Female        1.13     -1.13
+  Male         -1.13      1.13
+An expected count is below 5: report Fisher's exact test instead.
+
+	Fisher's Exact Test for Count Data
+
+data:  tab
+p-value = 0.4384
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+  0.4010658 14.5940147
+sample estimates:
+odds ratio 
+  2.325482 
+
+
+===== 5. Correlation matrix =====
+               stress sleep_hours screen_time exercise_hours
+stress          1.000       0.542       0.460          0.500
+sleep_hours     0.542       1.000       0.364          0.382
+screen_time     0.460       0.364       1.000          0.442
+exercise_hours  0.500       0.382       0.442          1.000
+
+===== Simple regression: stress ~ sleep_hours =====
+
+	Pearson's product-moment correlation
+
+data:  project$stress and project[[v]]
+t = 3.4169, df = 28, p-value = 0.001955
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.2264603 0.7551559
+sample estimates:
+      cor 
+0.5424711 
+
+
+Call:
+lm(formula = reformulate(v, "stress"), data = project)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-11.7477  -2.4905   0.5095   1.9380   9.5095 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)   
+(Intercept)   6.8183     4.4699   1.525  0.13838   
+sleep_hours   2.2573     0.6606   3.417  0.00196 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.187 on 28 degrees of freedom
+Multiple R-squared:  0.2943,	Adjusted R-squared:  0.2691 
+F-statistic: 11.68 on 1 and 28 DF,  p-value: 0.001955
+
+                 2.5 %    97.5 %
+(Intercept) -2.3379164 15.974431
+sleep_hours  0.9040666  3.610456
+
+===== Simple regression: stress ~ screen_time =====
+
+	Pearson's product-moment correlation
+
+data:  project$stress and project[[v]]
+t = 2.7391, df = 28, p-value = 0.01059
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1191740 0.7034682
+sample estimates:
+      cor 
+0.4597059 
+
+
+Call:
+lm(formula = reformulate(v, "stress"), data = project)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-6.749 -2.725 -1.297  1.347 10.251 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  15.5100     2.4574   6.312 7.95e-07 ***
+screen_time   1.0478     0.3825   2.739   0.0106 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.426 on 28 degrees of freedom
+Multiple R-squared:  0.2113,	Adjusted R-squared:  0.1832 
+F-statistic: 7.503 on 1 and 28 DF,  p-value: 0.01059
+
+                 2.5 %    97.5 %
+(Intercept) 10.4762676 20.543653
+screen_time  0.2642222  1.831395
+
+===== Simple regression: stress ~ exercise_hours =====
+
+	Pearson's product-moment correlation
+
+data:  project$stress and project[[v]]
+t = 3.0581, df = 28, p-value = 0.004862
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1709214 0.7291950
+sample estimates:
+      cor 
+0.5003784 
+
+
+Call:
+lm(formula = reformulate(v, "stress"), data = project)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.1160 -2.9956 -0.0049  1.8886  8.3654 
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)     19.0235     1.2186  15.611  2.4e-15 ***
+exercise_hours   1.7407     0.5692   3.058  0.00486 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.315 on 28 degrees of freedom
+Multiple R-squared:  0.2504,	Adjusted R-squared:  0.2236 
+F-statistic: 9.352 on 1 and 28 DF,  p-value: 0.004862
+
+                    2.5 %    97.5 %
+(Intercept)    16.5272933 21.519691
+exercise_hours  0.5747465  2.906692
+
+===== 6. Multiple regression =====
+
+Call:
+lm(formula = stress ~ sleep_hours + screen_time + exercise_hours, 
+    data = project)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-8.1405 -2.8421 -0.4075  2.9590  8.1421 
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)  
+(Intercept)      7.3607     4.3504   1.692   0.1026  
+sleep_hours      1.5140     0.6870   2.204   0.0366 *
+screen_time      0.4749     0.3877   1.225   0.2315  
+exercise_hours   0.9376     0.5963   1.572   0.1280  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.911 on 26 degrees of freedom
+Multiple R-squared:  0.428,	Adjusted R-squared:  0.362 
+F-statistic: 6.486 on 3 and 26 DF,  p-value: 0.002008
+
+                    2.5 %    97.5 %
+(Intercept)    -1.5817454 16.303074
+sleep_hours     0.1018820  2.926129
+screen_time    -0.3219765  1.271825
+exercise_hours -0.2881438  2.163358
+
+===== 6. Model comparison (without vs with exercise) =====
+Adjusted R2 reduced: 0.327243 
+Adjusted R2 full:    0.3620291 
+Analysis of Variance Table
+
+Model 1: stress ~ sleep_hours + screen_time
+Model 2: stress ~ sleep_hours + screen_time + exercise_hours
+  Res.Df    RSS Df Sum of Sq      F Pr(>F)
+1     27 435.61                           
+2     26 397.79  1    37.824 2.4722  0.128
+
+===== 6. Variance inflation factors (above 5 suggests multicollinearity) =====
+   sleep_hours    screen_time exercise_hours 
+          1.24           1.32           1.34 
+null device 
+          1 
+
+===== 7. Unusual observations (check accuracy; do not delete just for being unusual) =====
+   participant_id stress sleep_hours screen_time exercise_hours rstandard cooks
+3               3     16         4.5           3            3.5     -0.96 0.165
+13             13     31         6.5           5            3.5      2.26 0.226
+19             19     12         7.5           3            0.0     -2.32 0.329
+21             21     30         8.5           5            1.5      1.68 0.141
+
+===== 8. Predictions: row 1 = average student, row 2 = screen time 1 SD above mean =====
+ sleep_hours screen_time exercise_hours
+    6.666667    6.066667       1.633333
+    6.666667    8.215176       1.633333
+Confidence interval (mean response)
+         fit      lwr      upr
+1   21.86667 20.39875 23.33459
+1.1 22.88705 20.63178 25.14232
+Prediction interval (one student)
+         fit      lwr     upr
+1   21.86667 13.69363 30.0397
+1.1 22.88705 14.53660 31.2375
+
+===== 9. Time series =====
+Skipped: time_series_data.csv is empty. The guideline needs at least 20 ordered observations.
+
+===== Software =====
+R version 4.6.2 (2026-10-29 ucrt) 

@@ -1,0 +1,25 @@
+DATA QUALITY AUDIT of google_form_responses.csv (read-only: nothing removed or changed)
+
+              responses              consent_no          duplicate_rows 
+                     30                       0                       0 
+largest_duplicate_group          steady_gap_run      median_gap_seconds 
+                      1                       0                     159 
+    before_form_existed            out_of_order                verified 
+                      0                       0                       0 
+       likely_automated              unverified 
+                      0                      30 
+
+Gaps between consecutive submissions (seconds, in time order):
+ [1]  1954 50237   159   476   671  5423  1558   537   264   486    51    59
+[13]    14   530   650    66   145   124   538   372     7    39  1139     8
+[25]   106   114    80     9     8
+
+Class counts:
+class
+unverified 
+        30 
+
+row_flags.csv lists every response with its flags.
+'verified' = listed in verified_timestamps.txt (confirmed with the respondent).
+'likely_automated' = inside a clockwork-gap run or one of 3+ identical rows.
+'unverified' = no timing or duplicate flag, but nobody has confirmed it.
